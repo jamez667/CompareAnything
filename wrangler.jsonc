@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "compareanything",
+  "account_id": "5ae21434586d29c932f0f87f4bdbc1b0",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "frontend/build",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "routes": [
+    { "pattern": "compareanything.jcnash.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "observability": {
+    "enabled": true
+  }
+}

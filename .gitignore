@@ -1,27 +1,16 @@
 # Dependencies
 node_modules/
-vendor/
 
 # Build outputs
 frontend/build/
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
-
-# Test binary
-*.test
-
-# Output of the go coverage tool
-*.out
-
-# Go workspace file
-go.work
 
 # Environment variables
 .env
 .env.local
+
+# Wrangler
+.wrangler/
+.dev.vars*
 
 # IDE
 .vscode/
@@ -33,5 +22,3 @@ go.work
 # OS
 .DS_Store
 Thumbs.db
-
-

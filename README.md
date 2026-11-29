@@ -1,90 +1,51 @@
 # Compare Anything
 
-A React frontend with Go backend application for comparing data in tables. This POC demonstrates the functionality using Nikon Z mount lens data.
+A React app for comparing data in tables (lenses, cars, RC excavators), hosted on Cloudflare Workers at https://compareanything.jcnash.com. A single Worker serves the React build as static assets and answers the `/api/*` routes from JSON data files.
 
 ## Features
 
-- View all available Nikon Z mount lenses
-- Select multiple lenses to compare
+- Browse lenses, cars and RC excavators
+- Select multiple items to compare
 - Side-by-side comparison table with all specifications
 - Modern, responsive UI
 
 ## Prerequisites
 
-- Go 1.21 or higher
-- Node.js 16+ and npm
+- Node.js 18+ and npm
 
-## Setup
+## Development
 
-### Backend (Go)
-
-1. Navigate to the backend directory:
 ```bash
-cd backend
+npm install          # installs Wrangler
+npm run build        # installs frontend deps and builds frontend/build
+npm run dev          # Worker + assets on http://localhost:8787
 ```
 
-2. Install dependencies:
-```bash
-go mod download
-```
+For hot reload, run `npm run dev` in one terminal and `npm start --prefix frontend` in another. The CRA dev server on port 3000 proxies `/api` to the Worker on 8787.
 
-3. Run the server:
-```bash
-go run main.go
-```
+## Deployment
 
-The backend will start on port 8080 (or the port specified in the PORT environment variable).
+Deploys run automatically through [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) on every push to `main`. The Worker (`compareanything`) is connected to this GitHub repo with:
 
-### Frontend (React)
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Root directory: `/`
 
-1. Navigate to the frontend directory:
-```bash
-cd frontend
-```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Start the development server:
-```bash
-npm start
-```
-
-The frontend will start on port 3000 and automatically open in your browser.
-
-## Usage
-
-1. Start both the backend and frontend servers
-2. Open your browser to http://localhost:3000
-3. Click on lens cards to select them for comparison
-4. View the comparison table that appears below
-5. Click "Clear Selection" to start over
+To deploy manually: `npm run deploy`.
 
 ## Project Structure
 
 ```
 .
-├── backend/
-│   ├── main.go          # Go backend server
-│   ├── go.mod           # Go module file
-│   └── go.sum           # Go dependencies
-├── frontend/
-│   ├── public/
-│   │   └── index.html   # HTML template
-│   ├── src/
-│   │   ├── App.js       # Main React component
-│   │   ├── App.css      # Styles
-│   │   ├── index.js     # React entry point
-│   │   └── index.css    # Global styles
-│   └── package.json     # Node dependencies
-└── README.md
+├── worker/
+│   ├── index.js         # Worker: /api routes, falls through to static assets
+│   └── data/            # lenses.json, cars.json, excavators.json
+├── frontend/            # Create React App source
+├── wrangler.jsonc       # Worker + static assets config
+└── package.json         # Build/dev/deploy scripts
 ```
 
 ## API Endpoints
 
-- `GET /api/lenses` - Get all lenses
-- `GET /api/lenses/{id}` - Get a specific lens by ID
-
-
+- `GET /api/{lenses|cars|excavators}` - Get all items in a collection
+- `GET /api/{lenses|cars|excavators}/{id}` - Get a single item by ID
