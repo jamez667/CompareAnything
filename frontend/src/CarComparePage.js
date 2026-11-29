@@ -12,7 +12,6 @@ import './CarComparePage.css';
 function CarComparePage() {
   const navigate = useNavigate();
   const {
-    data: cars,
     selectedItems: selectedCars,
     loading,
     currency,

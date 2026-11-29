@@ -12,7 +12,6 @@ import './ExcavatorComparePage.css';
 function ExcavatorComparePage() {
   const navigate = useNavigate();
   const {
-    data: excavators,
     selectedItems: selectedExcavators,
     loading,
     currency,

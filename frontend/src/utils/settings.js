@@ -1,6 +1,5 @@
 import { getCookie, setCookie } from './cookies';
 import { LOCALES, DEFAULT_LOCALE } from './localization';
-import { getLanguageFromLocale } from './i18n';
 
 const CURRENCY_KEY = 'app_currency';
 const UNITS_KEY = 'app_units';

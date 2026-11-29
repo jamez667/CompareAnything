@@ -1,5 +1,4 @@
-import { formatPriceValue, mpgToL100km, mpgeToKwh100km, formatWeightValue, formatLengthValue, formatEmptyValue, gallonsToLiters, litersToCubicFeet, cubicFeetToLiters, mphToKmh } from './sharedFormatters';
-import { t } from './i18n';
+import { formatPriceValue, mpgToL100km, mpgeToKwh100km, formatWeightValue, formatLengthValue, gallonsToLiters, cubicFeetToLiters, mphToKmh } from './sharedFormatters';
 
 /**
  * Format a car field value for display

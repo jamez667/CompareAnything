@@ -12,7 +12,6 @@ import './ComparePage.css';
 function ComparePage() {
   const navigate = useNavigate();
   const {
-    data: lenses,
     selectedItems: selectedLenses,
     loading,
     currency,
